@@ -5,10 +5,10 @@ ARG USERID
 USER root
 
 RUN set -ex; \
-    dnf erase -y python3-subscription-manager-rhsm --disableplugin=subscription-manager; \
-    dnf -y upgrade --disableplugin=subscription-manager; \
-    dnf -y install nss nss-tools unzip procps-ng net-tools --disableplugin=subscription-manager; \
-    dnf clean all --disableplugin=subscription-manager; \
-    rm -rf /var/cache/dnf; 
+    microdnf remove iptables-nft -y || true; \
+    microdnf -y upgrade --disableplugin=subscription-manager; \
+    microdnf -y install jq net-tools nss nss-tools procps-ng unzip rsyslog vim-minimal --disableplugin=subscription-manager; \
+    microdnf clean all --disableplugin=subscription-manager; \
+    rm -rf /var/cache/yum; 
 
 USER $USERID
