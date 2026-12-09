@@ -1,7 +1,7 @@
 <server description="executionserver">
 
         <!-- liberty custom config start -->
-        <include optional="true" location="./libertyhook/libertyHookStart.xml"/>
+        <include optional="true" location="./libertyhook/libertyHookStart.xml" onConflict="replace"/>
 
 	<!-- feature manager -->
 	<include optional="true" location="./featureManager.xml"/>
@@ -18,7 +18,7 @@
 
         <!-- include tls/https config -->
         <include optional="true" location="./tlsSecurity.xml"/>
-	
+
 	<!-- welcomepage -->
 	<include optional="true" location="./welcomepage_application.xml"/>
 
@@ -52,6 +52,6 @@
         <oidcClientWebapp id="oidcClientWebapp" contextPath="${ODM_CONTEXT_ROOT}/DecisionRunner/openid"/>
 
         <!-- liberty custom config end -->
-        <include optional="true" location="./libertyhook/libertyHookEnd.xml"/>
+        <include optional="true" location="./libertyhook/libertyHookEnd.xml" onConflict="replace"/>
 
 </server>
